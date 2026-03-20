@@ -3,43 +3,38 @@ let fim = document.getElementById("fim")
 let iniciar = document.getElementById("iniciar")
 let mostrarcontador = document.getElementById("mostrarcontador")
 
-let intervalo 
+let intervalo
 
-// inicio.value
-// fim.value
+console.log("JS carregado")
 
-let contar 
+iniciar.addEventListener("click", () => {
 
+    console.log("clicou")
 
+    if (inicio.value === "" || fim.value === "") {
+        alert("Preencha os campos")
+        return
+    }
 
-
-iniciar.addEventListener("click",()=>{
+    clearInterval(intervalo)
 
     let valorinicio = Number(inicio.value)
     let valorfim = Number(fim.value)
 
-    if (inicio.value === "" && fim.value === "") {
-        alert("vazio adicione valores")
-    }
-    else{
-        alert("contar")
-    }
+    let tempo = valorinicio
 
-    let atual = setInterval(()=>{
-        mostrarcontador.innerHTML = atual
+    intervalo = setInterval(() => {
 
-        if (atual >= valorfim) {
+        console.log("tempo:", tempo)
+
+        mostrarcontador.innerHTML = tempo
+
+        tempo++
+
+        if (tempo > valorfim) {
             clearInterval(intervalo)
         }
-        atual++
 
-    },1000)
-
-    // contar = setTimeout(inicio - fim)
-
-    // mostrarcontador = contar
-    // mostrarcontador.innerHTML = contar
+    }, 1000)
 
 })
-
-
